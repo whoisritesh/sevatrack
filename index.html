@@ -3,433 +3,297 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SevaTrack — Volunteer & Donation Drive Coordinator</title>
-  <style>
-    :root {
-      --bg: #f4f7f6;
-      --surface: #ffffff;
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --accent: #d97706;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #dc2626;
-      --success-bg: #dcfce7;
-      --success-text: #166534;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 3rem; }
-
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 1.25rem 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-    header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
-    header p { font-size: 0.85rem; opacity: 0.9; }
-
-    .header-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-    .btn {
-      border: none;
-      border-radius: 6px;
-      padding: 0.55rem 0.95rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .btn-light { background: #fff; color: var(--primary); }
-    .btn-light:hover { background: #f0fdfa; }
-    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.6); color: #fff; }
-    .btn-outline:hover { background: rgba(255,255,255,0.12); }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; padding: 0.65rem; font-size: 0.9rem; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
-    .btn-danger { background: #fee2e2; color: var(--danger); }
-    .btn-danger:hover { background: #fecaca; }
-
-    .container { max-width: 1180px; margin: 1.5rem auto; padding: 0 1.25rem; }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-    .kpi-card {
-      background: var(--surface);
-      padding: 1.15rem 1.25rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-    }
-    .kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
-    .kpi-value { font-size: 1.85rem; font-weight: 700; color: var(--primary); margin-top: 0.25rem; }
-    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-    @media (max-width: 860px) { .workspace { grid-template-columns: 1fr; } }
-
-    .panel {
-      background: var(--surface);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 1.35rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-    }
-    .panel h2 { font-size: 1.1rem; margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
-    .form-group.full { grid-column: 1 / -1; }
-    label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
-    input, select {
-      padding: 0.55rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.88rem;
-      color: var(--text);
-      background: #fff;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--primary); }
-
-    .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th { text-align: left; background: #f8fafc; color: var(--muted); font-weight: 600; padding: 0.6rem; border-bottom: 1px solid var(--border); position: sticky; top: 0; }
-    td { padding: 0.6rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
-
-    .badge {
-      display: inline-block;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .badge-collected { background: var(--warn-bg); color: var(--warn-text); }
-    .badge-distributed { background: var(--success-bg); color: var(--success-text); }
-    .badge-active { background: #e0f2fe; color: #0369a1; }
-
-    .filter-bar { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
-    .filter-bar input { flex: 1; }
-  </style>
+  <title>SevaTrack Pro — NGO Relief & Impact Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-<header>
-  <div>
-    <h1>SevaTrack — Field Relief & Donation Coordinator</h1>
-    <p>Offline-ready inventory & volunteer zone roster for community drives</p>
-  </div>
-  <div class="header-actions">
-    <button class="btn btn-light" onclick="exportCSV()">Export All CSV</button>
-    <button class="btn btn-outline" onclick="loadDemoData()">Reset Demo Data</button>
-  </div>
-</header>
-
-<div class="container">
-  <div class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-label">Clothes Collected</div>
-      <div class="kpi-value" id="kpi-clothes">0</div>
-      <div class="kpi-sub" id="kpi-clothes-sub">0 distributed</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Books & Stationery</div>
-      <div class="kpi-value" id="kpi-books">0</div>
-      <div class="kpi-sub" id="kpi-books-sub">0 distributed</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Food & Ration Kits</div>
-      <div class="kpi-value" id="kpi-food">0</div>
-      <div class="kpi-sub" id="kpi-food-sub">0 distributed</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Active Volunteers</div>
-      <div class="kpi-value" id="kpi-volunteers">0</div>
-      <div class="kpi-sub" id="kpi-zones-sub">Across 0 zones</div>
-    </div>
-  </div>
-
-  <div class="workspace">
-    <section class="panel">
-      <h2>Log & Track Donations</h2>
-      <form id="donation-form" class="form-grid">
-        <div class="form-group">
-          <label for="donor-name">Donor / Source Name</label>
-          <input type="text" id="donor-name" placeholder="e.g., Hostel Block B / R. Sharma" required />
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">ST</div>
+        <div>
+          <div class="brand-name">SevaTrack <span class="badge-pro">PRO</span></div>
+          <div class="brand-sub">Field Relief OS</div>
         </div>
-        <div class="form-group">
-          <label for="item-category">Category</label>
-          <select id="item-category">
-            <option value="Clothes">Clothes (Items)</option>
-            <option value="Books">Books & Kits</option>
-            <option value="Food">Food Packets</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="item-qty">Quantity</label>
-          <input type="number" id="item-qty" min="1" placeholder="e.g., 25" required />
-        </div>
-        <div class="form-group">
-          <label for="item-zone">Collection / Target Zone</label>
-          <input type="text" id="item-zone" placeholder="e.g., Sector 2 / Tribal Hamlet A" required />
-        </div>
-        <div class="form-group full">
-          <button type="submit" class="btn btn-primary">+ Log Donation Entry</button>
-        </div>
-      </form>
-
-      <div class="filter-bar">
-        <input type="text" id="search-donations" placeholder="Filter by donor, category, or zone..." oninput="renderAll()" />
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Donor</th>
-              <th>Item</th>
-              <th>Qty</th>
-              <th>Zone</th>
-              <th>Status (Click)</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="donation-tbody"></tbody>
-        </table>
-      </div>
-    </section>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-dot"></span> Overview & Analytics
+        </button>
+        <button class="nav-item" data-view="donations">
+          <span class="nav-dot"></span> Donation Inventory
+        </button>
+        <button class="nav-item" data-view="volunteers">
+          <span class="nav-dot"></span> Volunteer Roster
+        </button>
+        <button class="nav-item" data-view="zones">
+          <span class="nav-dot"></span> Zone Coverage
+        </button>
+      </nav>
 
-    <section class="panel">
-      <h2>Volunteer Zone Assignment</h2>
-      <form id="volunteer-form" class="form-grid">
-        <div class="form-group">
-          <label for="vol-name">Volunteer Name</label>
-          <input type="text" id="vol-name" placeholder="e.g., Ananya Das" required />
+      <div class="sidebar-footer">
+        <div class="drive-status">
+          <span class="pulse-dot"></span>
+          <div>
+            <div class="status-title">Winter Relief Drive '26</div>
+            <div class="status-sub">Offline Sync Ready</div>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="vol-phone">Contact Number</label>
-          <input type="tel" id="vol-phone" placeholder="e.g., 9876543210" required />
-        </div>
-        <div class="form-group">
-          <label for="vol-role">Task Role</label>
-          <select id="vol-role">
-            <option value="Collection Lead">Collection Lead</option>
-            <option value="Sorting & Packing">Sorting & Packing</option>
-            <option value="Field Distribution">Field Distribution</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="vol-zone">Assigned Zone</label>
-          <input type="text" id="vol-zone" placeholder="e.g., Sector 2 / Village Camp" required />
-        </div>
-        <div class="form-group full">
-          <button type="submit" class="btn btn-primary">+ Assign Volunteer</button>
-        </div>
-      </form>
-
-      <div class="filter-bar">
-        <input type="text" id="search-volunteers" placeholder="Filter by volunteer name, role, or zone..." oninput="renderAll()" />
       </div>
+    </aside>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Volunteer</th>
-              <th>Role</th>
-              <th>Assigned Zone</th>
-              <th>Contact</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="volunteer-tbody"></tbody>
-        </table>
-      </div>
-    </section>
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Overview & Analytics</h1>
+          <p id="page-subtitle">Real-time collection, distribution progress, and volunteer deployment across Rourkela blocks</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" onclick="loadDemoData()">Reset Demo</button>
+          <button class="btn btn-secondary" onclick="window.print()">Print Report</button>
+          <button class="btn btn-primary" onclick="exportCSV()">Export CSV</button>
+        </div>
+      </header>
+
+      <!-- KPI Strip -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Total Items Logged</span>
+            <span class="kpi-pill pill-emerald" id="kpi-rate">0% Distributed</span>
+          </div>
+          <div class="kpi-value" id="kpi-total">0</div>
+          <div class="progress-track"><div class="progress-fill" id="kpi-progress-bar"></div></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Clothes & Blankets</span>
+            <span class="kpi-tag">Apparel</span>
+          </div>
+          <div class="kpi-value" id="kpi-clothes">0</div>
+          <div class="kpi-meta" id="kpi-clothes-sub">0 delivered to field</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Books & Learning Kits</span>
+            <span class="kpi-tag">Education</span>
+          </div>
+          <div class="kpi-value" id="kpi-books">0</div>
+          <div class="kpi-meta" id="kpi-books-sub">0 delivered to field</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Food & Ration Kits</span>
+            <span class="kpi-tag">Nutrition</span>
+          </div>
+          <div class="kpi-value" id="kpi-food">0</div>
+          <div class="kpi-meta" id="kpi-food-sub">0 delivered to field</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Active Field Team</span>
+            <span class="kpi-pill pill-blue" id="kpi-zones-badge">0 Zones</span>
+          </div>
+          <div class="kpi-value" id="kpi-volunteers">0</div>
+          <div class="kpi-meta">Verified volunteers deployed</div>
+        </div>
+      </section>
+
+      <!-- VIEW 1: DASHBOARD ANALYTICS -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Zone-Wise Resource Allocation</h3>
+                <p>Collected vs. Distributed units across target zones</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="zoneChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Category Distribution Mix</h3>
+                <p>Share of relief inventory by category</p>
+              </div>
+            </div>
+            <div class="chart-box chart-box-sm">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <!-- Quick Log Donation -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Quick Log Donation</h3>
+                <p>Record incoming supplies from donors or collection booths</p>
+              </div>
+            </div>
+            <form id="donation-form" class="form-grid">
+              <div class="field">
+                <label>Donor / Source</label>
+                <input type="text" id="donor-name" placeholder="e.g., VS Hall Campus Drive" required />
+              </div>
+              <div class="field">
+                <label>Category</label>
+                <select id="item-category">
+                  <option value="Clothes">Clothes & Blankets</option>
+                  <option value="Books">Books & Learning Kits</option>
+                  <option value="Food">Food & Ration Kits</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Quantity (Units)</label>
+                <input type="number" id="item-qty" min="1" placeholder="e.g., 50" required />
+              </div>
+              <div class="field">
+                <label>Target Zone</label>
+                <input type="text" id="item-zone" placeholder="e.g., Zone A - Lathikata" required />
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-primary btn-block">+ Add Inventory Entry</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Quick Assign Volunteer -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Deploy Volunteer</h3>
+                <p>Assign field coordinators to active relief zones</p>
+              </div>
+            </div>
+            <form id="volunteer-form" class="form-grid">
+              <div class="field">
+                <label>Full Name</label>
+                <input type="text" id="vol-name" placeholder="e.g., Ananya Das" required />
+              </div>
+              <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" id="vol-phone" placeholder="e.g., 94370-11204" required />
+              </div>
+              <div class="field">
+                <label>Operational Role</label>
+                <select id="vol-role">
+                  <option value="Field Distribution">Field Distribution</option>
+                  <option value="Collection Lead">Collection Lead</option>
+                  <option value="Sorting & Logistics">Sorting & Logistics</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Assigned Zone</label>
+                <input type="text" id="vol-zone" placeholder="e.g., Zone B - Jalda" required />
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-primary btn-block">+ Assign to Zone</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: DONATION INVENTORY -->
+      <section id="view-donations" class="view-section">
+        <div class="card">
+          <div class="card-header toolbar">
+            <div>
+              <h3>Complete Donation Ledger</h3>
+              <p>Click any status pill to toggle between Collected and Distributed</p>
+            </div>
+            <div class="toolbar-controls">
+              <select id="filter-category" onchange="renderAll()">
+                <option value="ALL">All Categories</option>
+                <option value="Clothes">Clothes</option>
+                <option value="Books">Books</option>
+                <option value="Food">Food</option>
+              </select>
+              <select id="filter-status" onchange="renderAll()">
+                <option value="ALL">All Statuses</option>
+                <option value="Collected">Collected</option>
+                <option value="Distributed">Distributed</option>
+              </select>
+              <input type="text" id="search-donations" placeholder="Search donor or zone..." oninput="renderAll()" />
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Donor / Source</th>
+                  <th>Category</th>
+                  <th>Quantity</th>
+                  <th>Target Zone</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="donation-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: VOLUNTEER ROSTER -->
+      <section id="view-volunteers" class="view-section">
+        <div class="card">
+          <div class="card-header toolbar">
+            <div>
+              <h3>Active Volunteer Directory</h3>
+              <p>Field coordinators, logistics leads, and distribution volunteers</p>
+            </div>
+            <div class="toolbar-controls">
+              <input type="text" id="search-volunteers" placeholder="Search name, role, or zone..." oninput="renderAll()" />
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Volunteer</th>
+                  <th>Role</th>
+                  <th>Assigned Zone</th>
+                  <th>Contact</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="volunteer-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ZONE COVERAGE -->
+      <section id="view-zones" class="view-section">
+        <div class="zone-cards-grid" id="zone-summary-grid"></div>
+      </section>
+    </main>
   </div>
-</div>
 
-<script>
-  const STORAGE_KEYS = {
-    donations: "sevatrack_donations_v1",
-    volunteers: "sevatrack_volunteers_v1"
-  };
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
 
-  const DEFAULT_DONATIONS = [
-    { id: 1, donor: "VS Hall Campus Drive", category: "Clothes", qty: 140, zone: "Zone A - Lathikata", status: "Distributed", date: "2026-12-10" },
-    { id: 2, donor: "Community Book Bank", category: "Books", qty: 85, zone: "Zone B - Jalda", status: "Collected", date: "2026-12-10" },
-    { id: 3, donor: "Local Traders Assoc.", category: "Food", qty: 200, zone: "Zone A - Lathikata", status: "Distributed", date: "2026-12-11" },
-    { id: 4, donor: "Faculty Quarters", category: "Clothes", qty: 65, zone: "Zone C - Koelnagar", status: "Collected", date: "2026-12-11" }
-  ];
-
-  const DEFAULT_VOLUNTEERS = [
-    { id: 101, name: "Ritesh Kumar", phone: "94370-11204", role: "Field Distribution", zone: "Zone A - Lathikata" },
-    { id: 102, name: "Sneha Mohanty", phone: "94370-88319", role: "Collection Lead", zone: "Zone B - Jalda" },
-    { id: 103, name: "Arjun Behera", phone: "94370-55910", role: "Sorting & Packing", zone: "Central Warehouse" }
-  ];
-
-  let donations = JSON.parse(localStorage.getItem(STORAGE_KEYS.donations)) || DEFAULT_DONATIONS;
-  let volunteers = JSON.parse(localStorage.getItem(STORAGE_KEYS.volunteers)) || DEFAULT_VOLUNTEERS;
-
-  function saveState() {
-    localStorage.setItem(STORAGE_KEYS.donations, JSON.stringify(donations));
-    localStorage.setItem(STORAGE_KEYS.volunteers, JSON.stringify(volunteers));
-  }
-
-  function loadDemoData() {
-    donations = [...DEFAULT_DONATIONS];
-    volunteers = [...DEFAULT_VOLUNTEERS];
-    saveState();
-    renderAll();
-  }
-
-  document.getElementById("donation-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    const entry = {
-      id: Date.now(),
-      donor: document.getElementById("donor-name").value.trim(),
-      category: document.getElementById("item-category").value,
-      qty: parseInt(document.getElementById("item-qty").value, 10),
-      zone: document.getElementById("item-zone").value.trim(),
-      status: "Collected",
-      date: new Date().toISOString().split("T")[0]
-    };
-    donations.unshift(entry);
-    saveState();
-    this.reset();
-    renderAll();
-  });
-
-  document.getElementById("volunteer-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    const entry = {
-      id: Date.now(),
-      name: document.getElementById("vol-name").value.trim(),
-      phone: document.getElementById("vol-phone").value.trim(),
-      role: document.getElementById("vol-role").value,
-      zone: document.getElementById("vol-zone").value.trim()
-    };
-    volunteers.unshift(entry);
-    saveState();
-    this.reset();
-    renderAll();
-  });
-
-  function toggleStatus(id) {
-    donations = donations.map(d =>
-      d.id === id ? { ...d, status: d.status === "Collected" ? "Distributed" : "Collected" } : d
-    );
-    saveState();
-    renderAll();
-  }
-
-  function deleteDonation(id) {
-    donations = donations.filter(d => d.id !== id);
-    saveState();
-    renderAll();
-  }
-
-  function deleteVolunteer(id) {
-    volunteers = volunteers.filter(v => v.id !== id);
-    saveState();
-    renderAll();
-  }
-
-  function updateKPIs() {
-    const categories = ["Clothes", "Books", "Food"];
-    categories.forEach(cat => {
-      const total = donations.filter(d => d.category === cat).reduce((sum, d) => sum + d.qty, 0);
-      const dist = donations.filter(d => d.category === cat && d.status === "Distributed").reduce((sum, d) => sum + d.qty, 0);
-      document.getElementById(`kpi-${cat.toLowerCase()}`).textContent = total;
-      document.getElementById(`kpi-${cat.toLowerCase()}-sub`).textContent = `${dist} distributed`;
-    });
-
-    document.getElementById("kpi-volunteers").textContent = volunteers.length;
-    const uniqueZones = new Set(volunteers.map(v => v.zone.toLowerCase()));
-    document.getElementById("kpi-zones-sub").textContent = `Across ${uniqueZones.size} active zone${uniqueZones.size === 1 ? "" : "s"}`;
-  }
-
-  function renderAll() {
-    updateKPIs();
-
-    const donQuery = document.getElementById("search-donations").value.toLowerCase();
-    const filteredDonations = donations.filter(d =>
-      d.donor.toLowerCase().includes(donQuery) ||
-      d.category.toLowerCase().includes(donQuery) ||
-      d.zone.toLowerCase().includes(donQuery)
-    );
-
-    document.getElementById("donation-tbody").innerHTML = filteredDonations.map(d => `
-      <tr>
-        <td><strong>${d.donor}</strong><br><span style="font-size:0.75rem;color:#64748b">${d.date}</span></td>
-        <td>${d.category}</td>
-        <td><strong>${d.qty}</strong></td>
-        <td>${d.zone}</td>
-        <td>
-          <span class="badge ${d.status === 'Distributed' ? 'badge-distributed' : 'badge-collected'}"
-                onclick="toggleStatus(${d.id})" title="Click to toggle status">
-            ${d.status}
-          </span>
-        </td>
-        <td><button class="btn btn-sm btn-danger" onclick="deleteDonation(${d.id})">✕</button></td>
-      </tr>
-    `).join("");
-
-    const volQuery = document.getElementById("search-volunteers").value.toLowerCase();
-    const filteredVolunteers = volunteers.filter(v =>
-      v.name.toLowerCase().includes(volQuery) ||
-      v.role.toLowerCase().includes(volQuery) ||
-      v.zone.toLowerCase().includes(volQuery)
-    );
-
-    document.getElementById("volunteer-tbody").innerHTML = filteredVolunteers.map(v => `
-      <tr>
-        <td><strong>${v.name}</strong></td>
-        <td><span class="badge badge-active">${v.role}</span></td>
-        <td>${v.zone}</td>
-        <td>${v.phone}</td>
-        <td><button class="btn btn-sm btn-danger" onclick="deleteVolunteer(${v.id})">✕</button></td>
-      </tr>
-    `).join("");
-  }
-
-  function exportCSV() {
-    let csv = "=== DONATION INVENTORY ===\nID,Date,Donor,Category,Quantity,Zone,Status\n";
-    donations.forEach(d => {
-      csv += `${d.id},"${d.date}","${d.donor}","${d.category}",${d.qty},"${d.zone}","${d.status}"\n`;
-    });
-
-    csv += "\n=== VOLUNTEER ROSTER ===\nID,Name,Phone,Role,Assigned Zone\n";
-    volunteers.forEach(v => {
-      csv += `${v.id},"${v.name}","${v.phone}","${v.role}","${v.zone}"\n`;
-    });
-
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `SevaTrack_Drive_Report_${new Date().toISOString().split("T")[0]}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
-  }
-
-  renderAll();
-</script>
+  <script src="app.js"></script>
 </body>
 </html>
