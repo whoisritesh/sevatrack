@@ -1,372 +1,323 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SevaTrack Enterprise — Humanitarian Relief & CSR Impact OS</title>
+  <title>SevaTrack — Humanitarian Relief Ledger & Field Operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-glow"></div>
+  <div class="layout">
+    <!-- Minimal Editorial Navigation Rail -->
+    <aside class="rail">
+      <div class="rail-top">
+        <div class="org-mark">
+          <span class="org-monogram">S</span>
+          <div>
+            <div class="org-name">SevaTrack</div>
+            <div class="org-sub">Field Ledger & CSR Audit</div>
+          </div>
+        </div>
 
-  <div class="app-shell">
-    <!-- Executive Sidebar -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-logo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-          </svg>
-        </div>
-        <div class="brand-meta">
-          <div class="brand-title">SevaTrack <span class="tier-badge">ENTERPRISE</span></div>
-          <div class="brand-subtitle">CSR & Relief Operations</div>
-        </div>
+        <nav class="rail-nav" aria-label="Primary Navigation">
+          <button class="nav-link active" data-view="overview">
+            <span>01</span> Program Overview
+          </button>
+          <button class="nav-link" data-view="ledger">
+            <span>02</span> Supply Ledger
+            <em class="nav-meta" id="count-batches">0</em>
+          </button>
+          <button class="nav-link" data-view="workforce">
+            <span>03</span> Field Coordinators
+            <em class="nav-meta" id="count-staff">0</em>
+          </button>
+          <button class="nav-link" data-view="blocks">
+            <span>04</span> Block Allocation
+          </button>
+        </nav>
       </div>
 
-      <button class="cmd-trigger" onclick="openCommandPalette()">
-        <span class="cmd-left">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          Quick jump or search...
-        </span>
-        <kbd>Ctrl K</kbd>
-      </button>
-
-      <div class="nav-section-label">OPERATIONS</div>
-      <nav class="nav-menu">
-        <button class="nav-item active" data-view="dashboard">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-          Executive Overview
-        </button>
-        <button class="nav-item" data-view="donations">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          Supply & Inventory
-          <span class="nav-count" id="nav-count-donations">0</span>
-        </button>
-        <button class="nav-item" data-view="volunteers">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Field Workforce
-          <span class="nav-count" id="nav-count-volunteers">0</span>
-        </button>
-        <button class="nav-item" data-view="zones">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-          Block & Zone Matrix
-        </button>
-      </nav>
-
-      <div class="sidebar-card">
-        <div class="campaign-pill"><span class="live-dot"></span> ACTIVE CAMPAIGN</div>
-        <div class="campaign-name">Sundergarh Winter Relief</div>
-        <div class="campaign-meta">Last-mile tribal hamlet outreach • Local-first storage active</div>
-        <div class="mini-progress">
-          <div class="mini-progress-bar" id="sidebar-progress"></div>
+      <div class="rail-bottom">
+        <div class="telemetry-box">
+          <div class="telemetry-row">
+            <span class="status-indicator" id="backend-dot"></span>
+            <span id="backend-label">Local Ledger Mode</span>
+          </div>
+          <p class="telemetry-note">Sundergarh District Relief Cycle • Q4 2026</p>
         </div>
-      </div>
 
-      <div class="sidebar-footer">
-        <button class="theme-btn" onclick="toggleTheme()" id="theme-toggle-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          Switch to Dark Mode
+        <button class="cmd-hint" onclick="openCommandBar()">
+          <span>Quick Actions</span>
+          <kbd>⌘K</kbd>
         </button>
       </div>
     </aside>
 
-    <!-- Main Workspace -->
-    <main class="main-content">
-      <!-- Top Header -->
-      <header class="topbar">
-        <div class="topbar-left">
-          <div class="breadcrumb">NGO Operations / <span id="crumb-current">Executive Overview</span></div>
-          <h1 id="page-title">Executive Overview</h1>
-          <p id="page-subtitle">Real-time relief inventory telemetry, last-mile fulfillment rate, and field workforce allocation</p>
+    <!-- Main Editorial Canvas -->
+    <main class="canvas">
+      <header class="masthead">
+        <div class="masthead-copy">
+          <div class="eyebrow">SUNDERGARH HUMANITARIAN CORRIDOR • CAMPAIGN ID #SR-2026</div>
+          <h1 id="view-heading">Program Overview</h1>
+          <p id="view-description">Verified supply intake, block-level distribution velocity, and field coordinator deployment.</p>
         </div>
-        <div class="topbar-actions">
-          <button class="btn btn-ghost" onclick="loadDemoData()" title="Restore sample dataset">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-            Reset Demo
-          </button>
-          <button class="btn btn-secondary" onclick="window.print()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            CSR Audit PDF
-          </button>
-          <button class="btn btn-primary" onclick="exportCSV()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Export Ledger CSV
-          </button>
+
+        <div class="masthead-actions">
+          <button class="btn btn-quiet" onclick="resetSeedData()">Restore Baseline</button>
+          <button class="btn btn-outline" onclick="window.print()">Generate Audit Brief</button>
+          <button class="btn btn-solid" onclick="exportAuditCSV()">Download CSV Ledger</button>
         </div>
       </header>
 
-      <!-- Executive KPI Strip -->
-      <section class="kpi-grid">
-        <div class="kpi-card kpi-featured">
-          <div class="kpi-header">
-            <span class="kpi-label">Total Relief Units</span>
-            <span class="trend-badge trend-up" id="kpi-rate">0% Fulfilled</span>
+      <!-- Architectural Metric Strip -->
+      <section class="metrics-strip">
+        <article class="metric-cell metric-primary">
+          <div class="metric-label">TOTAL VERIFIED UNITS</div>
+          <div class="metric-figure" id="stat-total">0</div>
+          <div class="metric-bar"><span id="stat-bar"></span></div>
+          <div class="metric-foot">
+            <strong id="stat-rate">0%</strong> distributed to last-mile blocks
           </div>
-          <div class="kpi-number mono" id="kpi-total">0</div>
-          <div class="kpi-footer">
-            <div class="progress-track"><div class="progress-fill" id="kpi-progress-bar"></div></div>
-            <span class="kpi-caption" id="kpi-beneficiaries">Est. 0 households impacted</span>
-          </div>
-        </div>
+        </article>
 
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <span class="kpi-label">Apparel & Winter Kits</span>
-            <span class="icon-chip chip-emerald">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-            </span>
-          </div>
-          <div class="kpi-number mono" id="kpi-clothes">0</div>
-          <div class="kpi-caption" id="kpi-clothes-sub">0 distributed to field</div>
-        </div>
+        <article class="metric-cell">
+          <div class="metric-label">WINTER APPAREL</div>
+          <div class="metric-figure" id="stat-clothes">0</div>
+          <div class="metric-foot" id="stat-clothes-sub">0 units delivered</div>
+        </article>
 
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <span class="kpi-label">Books & Education</span>
-            <span class="icon-chip chip-blue">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            </span>
-          </div>
-          <div class="kpi-number mono" id="kpi-books">0</div>
-          <div class="kpi-caption" id="kpi-books-sub">0 distributed to field</div>
-        </div>
+        <article class="metric-cell">
+          <div class="metric-label">EDUCATIONAL KITS</div>
+          <div class="metric-figure" id="stat-books">0</div>
+          <div class="metric-foot" id="stat-books-sub">0 units delivered</div>
+        </article>
 
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <span class="kpi-label">Ration & Nutrition</span>
-            <span class="icon-chip chip-amber">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-            </span>
-          </div>
-          <div class="kpi-number mono" id="kpi-food">0</div>
-          <div class="kpi-caption" id="kpi-food-sub">0 distributed to field</div>
-        </div>
+        <article class="metric-cell">
+          <div class="metric-label">DRY RATION PACKETS</div>
+          <div class="metric-figure" id="stat-food">0</div>
+          <div class="metric-foot" id="stat-food-sub">0 units delivered</div>
+        </article>
 
-        <div class="kpi-card">
-          <div class="kpi-header">
-            <span class="kpi-label">Deployed Volunteers</span>
-            <span class="trend-badge trend-neutral" id="kpi-zones-badge">0 Zones</span>
-          </div>
-          <div class="kpi-number mono" id="kpi-volunteers">0</div>
-          <div class="kpi-caption">Active coordinators on ground</div>
-        </div>
+        <article class="metric-cell">
+          <div class="metric-label">ACTIVE COORDINATORS</div>
+          <div class="metric-figure" id="stat-volunteers">0</div>
+          <div class="metric-foot" id="stat-zones-sub">Across 0 field blocks</div>
+        </article>
       </section>
 
-      <!-- VIEW 1: EXECUTIVE OVERVIEW -->
-      <section id="view-dashboard" class="view-section active">
-        <div class="charts-grid">
-          <div class="card">
-            <div class="card-header">
+      <!-- VIEW 01: PROGRAM OVERVIEW -->
+      <section id="view-overview" class="panel-view active">
+        <div class="editorial-grid">
+          <div class="surface-box">
+            <div class="box-head">
               <div>
-                <h3>Zone-Wise Fulfillment Telemetry</h3>
-                <p>Comparison of distributed relief vs. staging warehouse inventory by block</p>
+                <h2>Block Distribution Balance</h2>
+                <p>Comparison of field-delivered supplies against central warehouse staging</p>
               </div>
-              <span class="live-pill">LIVE DATA</span>
+              <div class="legend-inline">
+                <span><i class="dot dot-forest"></i> Delivered</span>
+                <span><i class="dot dot-ochre"></i> Staging</span>
+              </div>
             </div>
-            <div class="chart-box">
-              <canvas id="zoneChart"></canvas>
+            <div class="chart-frame">
+              <canvas id="blockChart"></canvas>
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-header">
+          <div class="surface-box">
+            <div class="box-head">
               <div>
-                <h3>Resource Mix Breakdown</h3>
-                <p>Proportional allocation across relief categories</p>
+                <h2>Allocation by Sector</h2>
+                <p>Proportional inventory share across relief verticals</p>
               </div>
             </div>
-            <div class="chart-box">
-              <canvas id="categoryChart"></canvas>
+            <div class="chart-frame">
+              <canvas id="sectorChart"></canvas>
             </div>
           </div>
         </div>
 
-        <div class="split-grid">
-          <!-- Log Donation Form -->
-          <div class="card">
-            <div class="card-header">
+        <div class="intake-grid">
+          <!-- Batch Intake Form -->
+          <div class="surface-box">
+            <div class="box-head">
               <div>
-                <h3>Intake Relief Batch</h3>
-                <p>Log incoming donor contributions into staging inventory</p>
+                <h2>Record Supply Batch</h2>
+                <p>Each entry generates a cryptographic audit reference for donor reporting</p>
               </div>
             </div>
-            <form id="donation-form" class="form-grid">
-              <div class="field">
-                <label>Donor / Partner Organization</label>
-                <input type="text" id="donor-name" placeholder="e.g., VS Hall Campus Drive" required />
+            <form id="form-batch" class="clean-form">
+              <div class="input-group">
+                <label for="in-donor">Donor / Institutional Partner</label>
+                <input type="text" id="in-donor" placeholder="e.g., VS Hall Student Council" required />
               </div>
-              <div class="field">
-                <label>Relief Category</label>
-                <select id="item-category">
-                  <option value="Clothes">Clothes & Winter Kits</option>
-                  <option value="Books">Books & Stationery</option>
-                  <option value="Food">Food & Ration Kits</option>
+              <div class="input-group">
+                <label for="in-category">Relief Sector</label>
+                <select id="in-category">
+                  <option value="Clothes">Winter Apparel & Blankets</option>
+                  <option value="Books">Books & Educational Kits</option>
+                  <option value="Food">Dry Ration & Nutrition</option>
                 </select>
               </div>
-              <div class="field">
-                <label>Quantity (Units)</label>
-                <input type="number" id="item-qty" min="1" placeholder="e.g., 75" required />
+              <div class="input-group">
+                <label for="in-qty">Unit Quantity</label>
+                <input type="number" id="in-qty" min="1" placeholder="120" required />
               </div>
-              <div class="field">
-                <label>Target Distribution Zone</label>
-                <input type="text" id="item-zone" placeholder="e.g., Zone A - Lathikata" required />
+              <div class="input-group">
+                <label for="in-zone">Target Field Block</label>
+                <input type="text" id="in-zone" placeholder="e.g., Lathikata Block" required />
               </div>
-              <div class="field full">
-                <button type="submit" class="btn btn-primary btn-block">+ Record Batch into Ledger</button>
+              <div class="input-group span-2">
+                <button type="submit" class="btn btn-solid btn-full">Commit Batch to Ledger</button>
               </div>
             </form>
           </div>
 
-          <!-- Deploy Volunteer Form -->
-          <div class="card">
-            <div class="card-header">
+          <!-- Coordinator Assignment Form -->
+          <div class="surface-box">
+            <div class="box-head">
               <div>
-                <h3>Assign Field Coordinator</h3>
-                <p>Deploy verified volunteers to collection or distribution zones</p>
+                <h2>Assign Field Coordinator</h2>
+                <p>Deploy verified volunteers to collection hubs or village distribution points</p>
               </div>
             </div>
-            <form id="volunteer-form" class="form-grid">
-              <div class="field">
-                <label>Coordinator Name</label>
-                <input type="text" id="vol-name" placeholder="e.g., Ananya Das" required />
+            <form id="form-coordinator" class="clean-form">
+              <div class="input-group">
+                <label for="in-vname">Coordinator Full Name</label>
+                <input type="text" id="in-vname" placeholder="e.g., Ananya Das" required />
               </div>
-              <div class="field">
-                <label>Contact Number</label>
-                <input type="tel" id="vol-phone" placeholder="e.g., 94370-11204" required />
+              <div class="input-group">
+                <label for="in-vphone">Direct Mobile</label>
+                <input type="tel" id="in-vphone" placeholder="94370-11204" required />
               </div>
-              <div class="field">
-                <label>Operational Role</label>
-                <select id="vol-role">
-                  <option value="Field Distribution">Field Distribution</option>
-                  <option value="Collection Lead">Collection Lead</option>
-                  <option value="Sorting & Logistics">Sorting & Logistics</option>
+              <div class="input-group">
+                <label for="in-vrole">Field Responsibility</label>
+                <select id="in-vrole">
+                  <option value="Distribution Lead">Distribution Lead</option>
+                  <option value="Collection Hub">Collection Hub</option>
+                  <option value="Inventory Audit">Inventory Audit</option>
                 </select>
               </div>
-              <div class="field">
-                <label>Assigned Block / Zone</label>
-                <input type="text" id="vol-zone" placeholder="e.g., Zone B - Jalda" required />
+              <div class="input-group">
+                <label for="in-vzone">Assigned Block</label>
+                <input type="text" id="in-vzone" placeholder="e.g., Jalda Block" required />
               </div>
-              <div class="field full">
-                <button type="submit" class="btn btn-primary btn-block">+ Deploy Volunteer to Zone</button>
+              <div class="input-group span-2">
+                <button type="submit" class="btn btn-outline btn-full">Register Field Assignment</button>
               </div>
             </form>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 2: SUPPLY & INVENTORY -->
-      <section id="view-donations" class="view-section">
-        <div class="card">
-          <div class="card-header toolbar">
+      <!-- VIEW 02: SUPPLY LEDGER -->
+      <section id="view-ledger" class="panel-view">
+        <div class="surface-box">
+          <div class="box-head toolbar-row">
             <div>
-              <h3>Supply & Distribution Ledger</h3>
-              <p>Click any status pill to toggle delivery state, or click a row to inspect batch audit details</p>
+              <h2>Audited Supply Ledger</h2>
+              <p>Select any status indicator to transition a batch from staging to delivered</p>
             </div>
-            <div class="toolbar-controls">
-              <select id="filter-category" onchange="renderAll()">
-                <option value="ALL">All Categories</option>
-                <option value="Clothes">Clothes</option>
-                <option value="Books">Books</option>
-                <option value="Food">Food</option>
+            <div class="filter-cluster">
+              <select id="sel-sector" onchange="render()">
+                <option value="ALL">All Sectors</option>
+                <option value="Clothes">Winter Apparel</option>
+                <option value="Books">Educational Kits</option>
+                <option value="Food">Dry Ration</option>
               </select>
-              <select id="filter-status" onchange="renderAll()">
-                <option value="ALL">All Statuses</option>
-                <option value="Collected">In Warehouse</option>
-                <option value="Distributed">Distributed</option>
+              <select id="sel-state" onchange="render()">
+                <option value="ALL">All States</option>
+                <option value="Collected">Staging</option>
+                <option value="Distributed">Delivered</option>
               </select>
-              <input type="text" id="search-donations" placeholder="Filter donor, batch ID, or zone..." oninput="renderAll()" />
+              <input type="search" id="q-ledger" placeholder="Filter batch, donor, or block..." oninput="render()" />
             </div>
           </div>
 
-          <div class="table-container">
+          <div class="table-frame">
             <table>
               <thead>
                 <tr>
-                  <th>Batch ID</th>
-                  <th>Logged Date</th>
-                  <th>Donor / Source</th>
-                  <th>Category</th>
+                  <th>Reference</th>
+                  <th>Date</th>
+                  <th>Partner / Donor</th>
+                  <th>Sector</th>
                   <th>Units</th>
-                  <th>Target Zone</th>
-                  <th>Fulfillment Status</th>
-                  <th style="text-align:right">Actions</th>
+                  <th>Target Block</th>
+                  <th>State</th>
+                  <th class="align-right">Audit</th>
                 </tr>
               </thead>
-              <tbody id="donation-tbody"></tbody>
+              <tbody id="tbody-ledger"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 3: FIELD WORKFORCE -->
-      <section id="view-volunteers" class="view-section">
-        <div class="card">
-          <div class="card-header toolbar">
+      <!-- VIEW 03: FIELD COORDINATORS -->
+      <section id="view-workforce" class="panel-view">
+        <div class="surface-box">
+          <div class="box-head toolbar-row">
             <div>
-              <h3>Field Workforce Directory</h3>
-              <p>Active volunteers, logistics leads, and zone distribution heads</p>
+              <h2>Field Coordinator Roster</h2>
+              <p>Active personnel accountable for collection verification and block handover</p>
             </div>
-            <div class="toolbar-controls">
-              <input type="text" id="search-volunteers" placeholder="Search coordinator, role, or zone..." oninput="renderAll()" />
+            <div class="filter-cluster">
+              <input type="search" id="q-staff" placeholder="Search coordinator or block..." oninput="render()" />
             </div>
           </div>
 
-          <div class="table-container">
+          <div class="table-frame">
             <table>
               <thead>
                 <tr>
                   <th>Coordinator</th>
-                  <th>Assigned Role</th>
-                  <th>Deployment Zone</th>
-                  <th>Direct Contact</th>
-                  <th style="text-align:right">Actions</th>
+                  <th>Responsibility</th>
+                  <th>Assigned Block</th>
+                  <th>Contact</th>
+                  <th class="align-right">Manage</th>
                 </tr>
               </thead>
-              <tbody id="volunteer-tbody"></tbody>
+              <tbody id="tbody-staff"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 4: ZONE MATRIX -->
-      <section id="view-zones" class="view-section">
-        <div class="zone-cards-grid" id="zone-summary-grid"></div>
+      <!-- VIEW 04: BLOCK ALLOCATION -->
+      <section id="view-blocks" class="panel-view">
+        <div class="block-matrix" id="grid-blocks"></div>
       </section>
     </main>
   </div>
 
-  <!-- Slide-Over Batch Audit Drawer -->
-  <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
-  <aside id="audit-drawer" class="drawer">
-    <div class="drawer-header">
+  <!-- Audit Inspector Slide-Over -->
+  <div class="scrim" id="scrim" onclick="closeInspector()"></div>
+  <aside class="inspector" id="inspector" aria-hidden="true">
+    <div class="inspector-head">
       <div>
-        <span class="live-pill">BATCH AUDIT RECORD</span>
-        <h3 id="drawer-title" style="margin-top:0.4rem">Batch Details</h3>
+        <span class="eyebrow">CRYPTOGRAPHIC AUDIT TRAIL</span>
+        <h3 id="insp-title">Batch #ST-2601</h3>
       </div>
-      <button class="btn-close" onclick="closeDrawer()">✕</button>
+      <button class="close-icon" onclick="closeInspector()" aria-label="Close">✕</button>
     </div>
-    <div id="drawer-body" class="drawer-body"></div>
+    <div class="inspector-content" id="insp-body"></div>
   </aside>
 
-  <!-- Command Palette (Ctrl+K) -->
-  <div id="cmd-modal" class="cmd-modal" onclick="if(event.target===this) closeCommandPalette()">
-    <div class="cmd-box">
-      <div class="cmd-input-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="cmd-input" placeholder="Type a command or jump to view..." oninput="filterCommands()" />
-        <kbd>ESC</kbd>
-      </div>
-      <div id="cmd-list" class="cmd-list"></div>
+  <!-- Minimal Command Palette -->
+  <div class="cmd-overlay" id="cmd-overlay" onclick="if(event.target===this) closeCommandBar()">
+    <div class="cmd-dialog">
+      <input type="text" id="cmd-search" placeholder="Jump to section or trigger audit export..." oninput="renderCommands()" />
+      <div id="cmd-results" class="cmd-results"></div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="toast-container"></div>
+  <!-- Subtle Status Notification -->
+  <div id="notice-bar" class="notice-bar" role="status"></div>
 
   <script src="app.js"></script>
 </body>
