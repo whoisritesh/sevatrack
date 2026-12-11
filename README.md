@@ -1,9 +1,11 @@
-# SevaTrack — Volunteer & Donation Drive Coordinator
+# SevaTrack — Humanitarian Relief Ledger & Field Operations
 
-An offline-first, zero-dependency single-page web application for NGO coordinators and campus relief drives to track collected/distributed inventory and assign volunteers across field zones.
+Offline-resilient relief logistics and CSR impact tracking platform built with an editorial interface, SHA-256 batch audit digests, and a zero-dependency Python REST/SQLite backend.
 
-## Features
-- **Live Inventory KPIs:** Real-time totals for collected vs. distributed clothes, books, and food kits.
-- **One-Click Status Toggle:** Flip items between `Collected` and `Distributed` directly in the log.
-- **Volunteer Zone Roster:** Assign volunteers by task role and target zone with instant search filtering.
-- **Offline Persistence & CSV Export:** Uses browser `localStorage` (no backend required) with one-click CSV report export.
+## Stack
+- **Frontend:** HTML5, CSS3 (Newsreader, Inter, JetBrains Mono), Vanilla JS, Chart.js
+- **Backend:** Python 3 ThreadingHTTPServer + SQLite REST API with automatic localStorage fallback for static hosting
+
+## Run Locally
+    python3 server.py
+    # Open http://127.0.0.1:8000
